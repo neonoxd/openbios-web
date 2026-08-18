@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBIOS Cube</title>
+<meta name="description" content="The PCSX-Redux OpenBIOS boot cube, ported to canvas.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>%F0%9F%A7%8A</text></svg>">
+</head>
+<body>
+<div class="stage">
+  <div class="bezel">
+    <canvas id="screen" width="640" height="480" aria-label="OpenBIOS shell cube"></canvas>
+    <div class="crt"></div>
+  </div>
+</div>
+
+<header class="hud">
+  <h1>OpenBIOS Shell<span>src/mips/shell &mdash; web port</span></h1>
+  <dl class="readout">
+    <dt>cd state</dt><dd id="r-state" class="hot">CD_RESET</dd>
+    <dt>retries</dt><dd id="r-retries">0</dd>
+    <dt>phase</dt><dd id="r-phase">0 &mdash; intro</dd>
+    <dt>frame</dt><dd id="r-frame">00000</dd>
+    <dt>bg / fg</dt>
+    <dd>
+      <span class="swatches">
+        <i class="swatch" id="r-sw-bg"></i>
+        <span id="r-bg">#000000</span>
+        <i class="swatch" id="r-sw-fg"></i>
+        <span id="r-fg">#000000</span>
+      </span>
+    </dd>
+    <dt>mod</dt><dd id="r-mod">silent</dd>
+  </dl>
+</header>
+
+<div class="dock">
+  <div class="keys">
+    <button class="key" id="k-error" style="--tint:#dc9c9c" aria-pressed="true">
+      <span class="label">Empty drive</span>
+      <span class="sub"><b>1</b> &nbsp;retries once a second</span>
+    </button>
+    <button class="key" id="k-data" style="--tint:#98e09b" aria-pressed="false">
+      <span class="label">Game disc</span>
+      <span class="sub"><b>2</b> &nbsp;boots, then hands off</span>
+    </button>
+    <button class="key" id="k-audio" style="--tint:#9cdcda" aria-pressed="false">
+      <span class="label">Unreadable disc</span>
+      <span class="sub"><b>3</b> &nbsp;loops, never goes red</span>
+    </button>
+    <button class="key" id="k-reset" style="--tint:#c8dedd" aria-pressed="false">
+      <span class="label">Restart</span>
+      <span class="sub"><b>4</b> &nbsp;replay from intro</span>
+    </button>
+    <button class="key key-sound" id="k-sound" style="--tint:#e0c98d" aria-pressed="false">
+      <span class="label" id="k-sound-label">Sound off</span>
+      <span class="sub"><b>S</b> &nbsp;blip.hit, 8ch tracker</span>
+    </button>
+  </div>
+  <p class="hint">
+    Ported line-for-line from the shell that OpenBIOS copies to <code>0x80030000</code> at boot &mdash;
+    same 24-bit fixed point, same 2048-step cosine table, same Graham-scan hull every five seconds.
+    The music is the real <code>blip.hit</code> module, an eight-channel tracker song with
+    ADPCM samples, and each state jumps it to a different pattern. The buttons say what is
+    in the drive; the CD-ROM state machine runs for itself, which is why an empty drive
+    keeps retrying rather than settling.
+  </p>
+</div>
+<script type="module" src="shell.js"></script>
+</body>
+</html>
